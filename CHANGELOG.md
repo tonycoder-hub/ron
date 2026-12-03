@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Bug Fixes
 
+- Fixed an `f32` `Value` not surviving a compact round-trip. `serialize_f32` printed the shortest `f32` decimal, which the unsuffixed float parser reads back as `f64`, so `0.1f32` came back as `F64(0.1)` and some values drifted (`924444480` was written as `924444500.0`). `f32` is now written as the shortest decimal that round-trips through that `f64` parse (for example `0.1f32` is `0.10000000149011612`) ([#613](https://github.com/ron-rs/ron/issues/613))
 - Fixed `()` and unit structs failing to deserialise with `ExpectedUnit` when written with whitespace or comments between the parentheses, e.g. `( )` or `(/* none */)`, and `deserialize_any` (e.g. `Value` or untagged enums) reading them as an empty tuple instead of a unit ([#650](https://github.com/ron-rs/ron/pull/650))
 - Fixed named tuple structs failing to deserialise with `ExpectedNamedStructLike` when there is whitespace or a comment between the struct name and the opening parenthesis, e.g. `Point (1, 2)` ([#651](https://github.com/ron-rs/ron/pull/651))
 - Fixed the error message for an integer with a mismatched type suffix, e.g. `1u8` for an `i16`, saying `an 16-bit signed integer` instead of `a 16-bit signed integer` for integer types wider than 8 bits ([#654](https://github.com/ron-rs/ron/pull/654))

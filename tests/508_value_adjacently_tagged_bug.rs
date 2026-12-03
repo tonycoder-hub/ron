@@ -11,7 +11,10 @@ fn roundtrip_through_value() {
     let value = TheEnum::Variant([0.1, 0.1, 0.1]);
 
     let ron = ron::to_string(&value).unwrap();
-    assert_eq!(ron, "(type:Variant,value:(0.1,0.1,0.1))");
+    assert_eq!(
+        ron,
+        "(type:Variant,value:(0.10000000149011612,0.10000000149011612,0.10000000149011612))"
+    );
 
     let de = ron::from_str::<TheEnum>(&ron).unwrap();
     assert_eq!(de, value);

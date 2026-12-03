@@ -35,7 +35,7 @@ fn test_ranges() {
     let ser = ron::to_string(&ranges).unwrap();
     assert_eq!(
         ser,
-        "(a:(start:0,end:5),b:(start:1,end:3),c:(start:0.6,end:4.3),d:(start:0.3,end:5.7))"
+        "(a:(start:0,end:5),b:(start:1,end:3),c:(start:0.6000000238418579,end:4.300000190734863),d:(start:0.30000001192092896,end:5.699999809265137))"
     );
 
     assert_eq!(
@@ -49,7 +49,7 @@ fn test_ranges() {
                 .compact_structs(true)
         )
         .unwrap(),
-        "(a:0..5,b:1..=3,c:0.6..4.3,d:0.3..=5.7)"
+        "(a:0..5,b:1..=3,c:0.6000000238418579..4.300000190734863,d:0.30000001192092896..=5.699999809265137)"
     );
 
     let de: RangeTest = ron::from_str(&ser).unwrap();
@@ -145,7 +145,7 @@ fn test_unclosed_ranges() {
     let ser = ron::to_string(&ranges).unwrap();
     assert_eq!(
         ser,
-        "(a:(start:2),b:(end:3),c:(end:3),d:(start:1.5),e:(end:2.3),f:(end:2.3),g:())"
+        "(a:(start:2),b:(end:3),c:(end:3),d:(start:1.5),e:(end:2.299999952316284),f:(end:2.299999952316284),g:())"
     );
 
     assert_eq!(
@@ -159,7 +159,7 @@ fn test_unclosed_ranges() {
                 .compact_structs(true)
         )
         .unwrap(),
-        "(a:2..,b:..3,c:..=3,d:1.5..,e:..2.3,f:..=2.3,g:..)"
+        "(a:2..,b:..3,c:..=3,d:1.5..,e:..2.299999952316284,f:..=2.299999952316284,g:..)"
     );
 
     let de: UnclosedRangeTest = ron::from_str(&ser).unwrap();

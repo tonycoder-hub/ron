@@ -1,6 +1,6 @@
 (
     boolean: true,
-    float: 8.2,
+    float: 8.199999809265137,
     map: {
         1: '1',
     },

@@ -218,9 +218,20 @@ fn test_any_number_precision() {
         };
     }
 
-    test_min_max! { i8, i16, i32, i64, u8, u16, u32, u64, f32, f64 }
+    test_min_max! { i8, i16, i32, i64, u8, u16, u32, u64, f64 }
+    // `f32` is written as the exact `f64` decimal, not `{:?}` of the `f32`.
+    check_ser_f32(f32::MIN);
+    check_ser_f32(f32::MAX);
     #[cfg(feature = "integer128")]
     test_min_max! { i128, u128 }
+}
+
+fn check_ser_f32(n: f32) {
+    let fmt = format!("{:?}", f64::from(n));
+    let number = Number::new(n);
+
+    check_to_string_writer(&number, &fmt, &fmt);
+    check_to_string_writer(&n, &fmt, &fmt);
 }
 
 fn check_ser_any_number<T: Copy + Into<Number> + core::fmt::Debug + serde::Serialize>(n: T) {

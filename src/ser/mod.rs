@@ -807,11 +807,17 @@ impl<'a, W: fmt::Write> ser::Serializer for &'a mut Serializer<W> {
             write!(self.output, "-")?;
         }
 
-        // `Debug` emits the shortest representation that round-trips, using
-        // exponent notation for very large or small magnitudes (e.g. `1e300`)
-        // and always including a `.0` or exponent for finite values, so they
-        // are never parsed back as integers.
-        write!(self.output, "{:?}", v)?;
+        // Unsuffixed floats are parsed as `f64` and narrowed to `f32` only
+        // when that `f64` is exactly an `f32`. `Debug` of an `f32` is only
+        // the shortest decimal that round-trips as `f32` (`0.1`, or
+        // `924444500.0` for `924444480`), so a `Value` holding that `f32`
+        // comes back as a different `f64`. Formatting `f64::from(v)` prints
+        // the shortest decimal that round-trips through that parse.
+        //
+        // `Debug` uses exponent notation for very large or small magnitudes
+        // (e.g. `1e300`) and always includes a `.0` or an exponent for finite
+        // values, so they are never parsed back as integers.
+        write!(self.output, "{:?}", f64::from(v))?;
 
         if self.number_suffixes() {
             write!(self.output, "f32")?;

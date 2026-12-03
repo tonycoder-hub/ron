@@ -50,7 +50,7 @@ fn typetag_usage() {
         },
         {
             "type": "Component2",
-            "value": 3.14,
+            "value": 3.140000104904175,
         },
     ],
 )"#;
@@ -155,7 +155,7 @@ fn typetag_with_enum() {
         },
         {
             "type": "Component2",
-            "value": 3.1,
+            "value": 3.0999999046325684,
         },
     ],
 )"#;

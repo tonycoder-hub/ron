@@ -3,8 +3,8 @@ fn extreme_floats_use_exponent_notation() {
     assert_eq!(ron::to_string(&1e300_f64).unwrap(), "1e300");
     assert_eq!(ron::to_string(&5e-324_f64).unwrap(), "5e-324");
     assert_eq!(ron::to_string(&f64::MAX).unwrap(), "1.7976931348623157e308");
-    assert_eq!(ron::to_string(&1e30_f32).unwrap(), "1e30");
-    assert_eq!(ron::to_string(&f32::MAX).unwrap(), "3.4028235e38");
+    assert_eq!(ron::to_string(&1e30_f32).unwrap(), "1.0000000150474662e30");
+    assert_eq!(ron::to_string(&f32::MAX).unwrap(), "3.4028234663852886e38");
 }
 
 #[test]
@@ -52,7 +52,7 @@ fn exponent_floats_with_number_suffixes() {
     assert_eq!(ron::from_str::<f64>(&ron).unwrap(), 1e300);
 
     let ron = ron::ser::to_string_pretty(&1e30_f32, config).unwrap();
-    assert_eq!(ron, "1e30f32");
+    assert_eq!(ron, "1.0000000150474662e30f32");
     assert_eq!(ron::from_str::<f32>(&ron).unwrap(), 1e30);
 }
 

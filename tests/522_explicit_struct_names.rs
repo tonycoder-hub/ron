@@ -92,7 +92,7 @@ fn explicit_struct_names() {
 #![enable(explicit_struct_names)]
 Foo(
     id: Id(3),
-    position: Position(0.0, 8.72),
+    position: Position(0.0, 8.720000267028809),
     query: Creature(4),
 )"#
     );

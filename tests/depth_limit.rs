@@ -27,7 +27,7 @@ struct Nested {
 }
 
 const EXPECTED: &str = "(
-    float: (2.18, -1.1),
+    float: (2.180000066757202, -1.1),
     tuple: ((), false),
     map: {8: '1'},
     nested: (a: \"a\", b: 'b'),
